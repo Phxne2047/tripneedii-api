@@ -1,4 +1,4 @@
-module github.com/Phxne2047/tripneedii-api
+module tripneedii-api
 
 go 1.27.4
 
