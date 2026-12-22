@@ -4,6 +4,9 @@ import (
 	"log"
 	"os"
 
+	"tripneedii-api-backend/controller"
+	"tripneedii-api-backend/service"
+
 	"github.com/gin-gonic/gin"
 	"github.com/joho/godotenv"
 )
@@ -17,6 +20,11 @@ func StartServer() {
 	gin.SetMode(os.Getenv("GIN_MODE"))
 	router := gin.Default()
 	router.SetTrustedProxies(nil)
+
+	if err := service.ValidateGoogleAuthConfig(); err != nil {
+		log.Fatal(err)
+	}
+	controller.AuthController(router)
 
 	router.GET("/ping", ping)
 
