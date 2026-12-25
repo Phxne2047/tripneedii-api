@@ -1,0 +1,23 @@
+services:
+  api:
+    build:
+      context: .
+    container_name: tripneedii-api-backend-api
+    restart: unless-stopped
+    environment:
+      SERVER_PORT: ${SERVER_PORT}
+      GIN_MODE: ${GIN_MODE}
+      DB_HOST: ${DB_HOST}
+      DB_PORT: ${DB_PORT}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID}
+      JWT_SECRET: ${JWT_SECRET}
+      JWT_EXPIRATION_HOURS: ${JWT_EXPIRATION_HOURS}
+    networks:
+      - user-app-net
+
+networks:
+  user-app-net:
+    external: true
