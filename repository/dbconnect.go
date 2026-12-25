@@ -14,9 +14,8 @@ var db *gorm.DB
 
 func NewDbConnection() (*gorm.DB, error) {
 	if db == nil {
-		err := godotenv.Load()
-		if err != nil {
-			panic("Error loading .env file")
+		if err := godotenv.Load(); err != nil {
+			log.Println("No .env file found, using environment variables")
 		}
 		dsn := "host=DB_HOST user=DB_USER password=DB_PASSWORD dbname=DB_NAME port=DB_PORT sslmode=disable TimeZone=Asia/Bangkok"
 		dsn = strings.Replace(dsn, "DB_USER", os.Getenv("DB_USER"), 1)
@@ -24,7 +23,6 @@ func NewDbConnection() (*gorm.DB, error) {
 		dsn = strings.Replace(dsn, "DB_HOST", os.Getenv("DB_HOST"), 1)
 		dsn = strings.Replace(dsn, "DB_PORT", os.Getenv("DB_PORT"), 1)
 		dsn = strings.Replace(dsn, "DB_NAME", os.Getenv("DB_NAME"), 1)
-		log.Println(dsn)
 
 		database, err := gorm.Open(postgres.Open(dsn), &gorm.Config{})
 		if err != nil {
