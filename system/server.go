@@ -14,7 +14,7 @@ import (
 func StartServer() {
 	err := godotenv.Load()
 	if err != nil {
-		panic("Error loading .env file")
+		log.Println("Error loading .env file")
 	}
 
 	gin.SetMode(os.Getenv("GIN_MODE"))
